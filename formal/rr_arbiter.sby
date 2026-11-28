@@ -1,0 +1,28 @@
+# Formal proofs for rtl/rr_arbiter.sv.
+#   prove: all assertions hold for every reachable state (k-induction)
+#   cover: every cover property is reachable
+#   bug:   same proof with the planted ARB_BUG; expected to fail
+
+[tasks]
+prove
+cover
+bug
+
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 20
+bug: mode prove
+bug: expect fail
+
+[engines]
+smtbmc
+
+[script]
+bug: read -define ARB_BUG
+read -formal rr_arbiter.sv
+prep -top rr_arbiter
+
+[files]
+../rtl/rr_arbiter.sv
+rr_arbiter_props.svh
