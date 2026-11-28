@@ -1,0 +1,23 @@
+name: formal
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+
+      - name: Run every proof
+        run: scripts/run_proofs.sh
+
+      - name: Keep logs and traces
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: formal-results
+          path: build/
