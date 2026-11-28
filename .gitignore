@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SymbiYosys work directories from running a .sby by hand in formal/
+formal/*_prove/
+formal/*_cover/
+formal/*_bug/
