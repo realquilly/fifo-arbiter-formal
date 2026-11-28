@@ -1,0 +1,28 @@
+# Formal proofs for rtl/fifo.sv.
+#   prove: all assertions hold for every reachable state (k-induction)
+#   cover: every cover property is reachable
+#   bug:   same proof with the planted FIFO_BUG; expected to fail
+
+[tasks]
+prove
+cover
+bug
+
+[options]
+prove: mode prove
+cover: mode cover
+cover: depth 20
+bug: mode prove
+bug: expect fail
+
+[engines]
+smtbmc
+
+[script]
+bug: read -define FIFO_BUG
+read -formal fifo.sv
+prep -top fifo
+
+[files]
+../rtl/fifo.sv
+fifo_props.svh
